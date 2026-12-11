@@ -1,0 +1,150 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="cl.duoc.veterinaria.controller.ClinicaController"
+            style="-fx-background-color: #f4f6f9;">
+
+    <top>
+        <VBox spacing="10" style="-fx-background-color: #1b4965; -fx-padding: 15;">
+            <HBox alignment="CENTER_LEFT" spacing="15">
+                <Label text="Clínica Veterinaria San Roque - Gestión Clínica"
+                       style="-fx-text-fill: white; -fx-font-size: 20px; -fx-font-weight: bold;"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Button text="Sincronizar MySQL" onAction="#onSincronizarBD"
+                        style="-fx-background-color: #62b6cb; -fx-text-fill: #0b2536; -fx-font-weight: bold;"/>
+            </HBox>
+
+            <HBox spacing="15">
+                <VBox style="-fx-background-color: #cae9ff; -fx-padding: 10; -fx-background-radius: 6;" HBox.hgrow="ALWAYS">
+                    <Label text="Cupos Consulta Activos" style="-fx-text-fill: #1b4965; -fx-font-size: 12px;"/>
+                    <Label fx:id="lblCuposConsulta" text="0 / 12" style="-fx-text-fill: #0b2536; -fx-font-size: 18px; -fx-font-weight: bold;"/>
+                </VBox>
+                <VBox style="-fx-background-color: #cae9ff; -fx-padding: 10; -fx-background-radius: 6;" HBox.hgrow="ALWAYS">
+                    <Label text="Cupos Cirugía Activos" style="-fx-text-fill: #1b4965; -fx-font-size: 12px;"/>
+                    <Label fx:id="lblCuposCirugia" text="0 / 4" style="-fx-text-fill: #0b2536; -fx-font-size: 18px; -fx-font-weight: bold;"/>
+                </VBox>
+                <VBox style="-fx-background-color: #cae9ff; -fx-padding: 10; -fx-background-radius: 6;" HBox.hgrow="ALWAYS">
+                    <Label text="Cupos Peluquería Activos" style="-fx-text-fill: #1b4965; -fx-font-size: 12px;"/>
+                    <Label fx:id="lblCuposPeluqueria" text="0 / 6" style="-fx-text-fill: #0b2536; -fx-font-size: 18px; -fx-font-weight: bold;"/>
+                </VBox>
+                <VBox style="-fx-background-color: #d8f3dc; -fx-padding: 10; -fx-background-radius: 6;" HBox.hgrow="ALWAYS">
+                    <Label text="Ingresos Proyectados (Activas)" style="-fx-text-fill: #1b4332; -fx-font-size: 12px;"/>
+                    <Label fx:id="lblIngresosActivos" text="CLP 0" style="-fx-text-fill: #081c15; -fx-font-size: 18px; -fx-font-weight: bold;"/>
+                </VBox>
+            </HBox>
+        </VBox>
+    </top>
+
+    <center>
+        <VBox spacing="10" style="-fx-padding: 15;">
+            <HBox spacing="10" alignment="CENTER_LEFT">
+                <TextField fx:id="txtBuscar" promptText="Buscar por código, mascota o RUT..." HBox.hgrow="ALWAYS"/>
+                <Label text="Tipo:"/>
+                <ComboBox fx:id="cmbFiltroTipo" prefWidth="130"/>
+                <Label text="Estado:"/>
+                <ComboBox fx:id="cmbFiltroEstado" prefWidth="150"/>
+            </HBox>
+
+            <TableView fx:id="tblAtenciones" VBox.vgrow="ALWAYS">
+                <columns>
+                    <TableColumn fx:id="colCodigo" text="Código" prefWidth="90"/>
+                    <TableColumn fx:id="colTipo" text="Servicio" prefWidth="105"/>
+                    <TableColumn fx:id="colMascota" text="Mascota" prefWidth="110"/>
+                    <TableColumn fx:id="colTutor" text="Tutor (RUT)" prefWidth="190"/>
+                    <TableColumn fx:id="colEstado" text="Estado" prefWidth="130"/>
+                    <TableColumn fx:id="colTotal" text="Total CLP" prefWidth="110"/>
+                </columns>
+            </TableView>
+
+            <HBox spacing="10">
+                <Button text="Avanzar Estado" onAction="#onAvanzarEstado"
+                        style="-fx-background-color: #2d6a4f; -fx-text-fill: white; -fx-font-weight: bold;"/>
+                <Button text="Eliminar Seleccionada" onAction="#onEliminarAtencion"
+                        style="-fx-background-color: #c1121f; -fx-text-fill: white; -fx-font-weight: bold;"/>
+            </HBox>
+
+            <Label text="Detalle Clínico y Cobertura de Seguro:" style="-fx-font-weight: bold;"/>
+            <TextArea fx:id="txtDetalleClinico" prefHeight="95" editable="false" wrapText="true"/>
+        </VBox>
+    </center>
+
+    <right>
+        <ScrollPane fitToWidth="true" prefWidth="400" style="-fx-background-color: transparent;">
+            <VBox spacing="10" style="-fx-padding: 15; -fx-background-color: white;">
+                <Label text="Datos del Tutor" style="-fx-font-size: 14px; -fx-font-weight: bold; -fx-text-fill: #1b4965;"/>
+                <HBox spacing="8">
+                    <TextField fx:id="txtRutTutor" promptText="RUT (Ej: 12345678-5)" HBox.hgrow="ALWAYS"/>
+                    <Button text="Buscar" onAction="#onBuscarTutor"/>
+                </HBox>
+                <TextField fx:id="txtNombreTutor" promptText="Nombre completo del tutor"/>
+                <TextField fx:id="txtTelefonoTutor" promptText="Teléfono (9 dígitos, Ej: 987654321)"/>
+
+                <Separator/>
+                <Label text="Datos de la Atención" style="-fx-font-size: 14px; -fx-font-weight: bold; -fx-text-fill: #1b4965;"/>
+
+                <GridPane hgap="8" vgap="8">
+                    <columnConstraints>
+                        <ColumnConstraints percentWidth="40"/>
+                        <ColumnConstraints percentWidth="60"/>
+                    </columnConstraints>
+
+                    <Label text="Tipo Servicio:" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                    <ComboBox fx:id="cmbTipoServicio" maxWidth="Infinity" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+                    <Label text="Código:" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                    <TextField fx:id="txtCodigo" promptText="Ej: CON-105" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+                    <Label text="Mascota:" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+                    <TextField fx:id="txtNombreMascota" promptText="Nombre mascota" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+
+                    <Label text="Días Hosp. (0-15):" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+                    <Spinner fx:id="spnDiasHosp" maxWidth="Infinity" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+
+                    <Label text="Tarifa Base CLP:" GridPane.rowIndex="4" GridPane.columnIndex="0"/>
+                    <TextField fx:id="txtTarifaBase" promptText="10000 - 300000" GridPane.rowIndex="4" GridPane.columnIndex="1"/>
+
+                    <Label text="Estado:" GridPane.rowIndex="5" GridPane.columnIndex="0"/>
+                    <ComboBox fx:id="cmbEstado" maxWidth="Infinity" GridPane.rowIndex="5" GridPane.columnIndex="1"/>
+                </GridPane>
+
+                <VBox fx:id="paneConsulta" spacing="6" style="-fx-background-color: #f1faee; -fx-padding: 8; -fx-background-radius: 5;">
+                    <Label text="Parámetros Consulta" style="-fx-font-weight: bold;"/>
+                    <TextField fx:id="txtPesoKg" promptText="Peso en kg (Ej: 12.5)"/>
+                    <ComboBox fx:id="cmbTipoConsulta" maxWidth="Infinity"/>
+                </VBox>
+
+                <VBox fx:id="paneCirugia" spacing="6" style="-fx-background-color: #fff3b0; -fx-padding: 8; -fx-background-radius: 5;">
+                    <Label text="Parámetros Cirugía" style="-fx-font-weight: bold;"/>
+                    <HBox spacing="8" alignment="CENTER_LEFT">
+                        <Label text="Duración (min):"/>
+                        <Spinner fx:id="spnDuracionMin" HBox.hgrow="ALWAYS"/>
+                    </HBox>
+                    <CheckBox fx:id="chkAnestesia" text="Requiere Anestesia General"/>
+                </VBox>
+
+                <VBox fx:id="panePeluqueria" spacing="6" style="-fx-background-color: #e0fbfc; -fx-padding: 8; -fx-background-radius: 5;">
+                    <Label text="Parámetros Peluquería" style="-fx-font-weight: bold;"/>
+                    <ComboBox fx:id="cmbTamanoMascota" maxWidth="Infinity"/>
+                    <ComboBox fx:id="cmbServicioExtra" maxWidth="Infinity"/>
+                </VBox>
+
+                <HBox spacing="10">
+                    <Button text="Guardar Atención" onAction="#onGuardarAtencion" maxWidth="Infinity" HBox.hgrow="ALWAYS"
+                            style="-fx-background-color: #1b4965; -fx-text-fill: white; -fx-font-weight: bold;"/>
+                    <Button text="Limpiar" onAction="#onLimpiarFormulario"/>
+                </HBox>
+            </VBox>
+        </ScrollPane>
+    </right>
+
+    <bottom>
+        <HBox style="-fx-background-color: #e9ecef; -fx-padding: 8 15;">
+            <Label fx:id="lblMensajeEstado" text="Listo." style="-fx-font-weight: bold;"/>
+        </HBox>
+    </bottom>
+
+</BorderPane>
